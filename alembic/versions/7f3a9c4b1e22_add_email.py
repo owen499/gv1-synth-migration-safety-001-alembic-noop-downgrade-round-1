@@ -1,4 +1,4 @@
-"""add email column to users
+"""add email column to users (required)
 
 Revision ID: 7f3a9c4b1e22
 Revises:
@@ -17,11 +17,10 @@ depends_on = None
 def upgrade() -> None:
     op.add_column(
         "users",
-        sa.Column("email", sa.String(length=255), nullable=True),
+        sa.Column("email", sa.String(length=255), nullable=False),
     )
     op.create_index("ix_users_email", "users", ["email"], unique=True)
 
 
 def downgrade() -> None:
-    op.drop_index("ix_users_email", table_name="users")
-    op.drop_column("users", "email")
+    pass
